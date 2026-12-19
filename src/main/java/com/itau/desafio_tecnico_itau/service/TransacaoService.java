@@ -28,9 +28,9 @@ public class TransacaoService {
         }
 
         transacoes.add(transacao);
-        System.out.println(transacoes);
     }
 
-
-
+    public void deletarTransacoes() {
+        transacoes.clear();
+    }
 }

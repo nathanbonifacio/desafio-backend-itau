@@ -19,4 +19,9 @@ public class TransacaoController {
         transacaoService.efetuarTransacao(request);
         return request;
     }
+
+    @DeleteMapping
+    public void deletarTransacoes() {
+        transacaoService.deletarTransacoes();
+    }
 }
