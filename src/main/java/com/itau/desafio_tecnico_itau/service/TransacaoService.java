@@ -1,12 +1,12 @@
 package com.itau.desafio_tecnico_itau.service;
 
+import com.itau.desafio_tecnico_itau.dto.EstatisticaDto;
 import com.itau.desafio_tecnico_itau.dto.TransacaoDto;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
+import java.util.DoubleSummaryStatistics;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 @Service
@@ -32,5 +32,26 @@ public class TransacaoService {
 
     public void deletarTransacoes() {
         transacoes.clear();
+    }
+
+    public EstatisticaDto estatisticas() {
+        OffsetDateTime limite = OffsetDateTime.now().minusSeconds(60);
+
+        if (transacoes.isEmpty()) {
+            return new EstatisticaDto();
+        }
+
+        final DoubleSummaryStatistics estatistica = transacoes.stream()
+                .filter(t -> t.getDataHora().isAfter(limite) || t.getDataHora().equals(limite))
+                .mapToDouble(valor -> valor.getValor().doubleValue())
+                .summaryStatistics();
+
+        return new EstatisticaDto(
+                (int) estatistica.getCount(),
+                estatistica.getSum(),
+                estatistica.getAverage(),
+                estatistica.getMin(),
+                estatistica.getMax()
+        );
     }
 }
