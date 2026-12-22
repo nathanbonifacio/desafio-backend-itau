@@ -37,14 +37,14 @@ public class TransacaoService {
     public EstatisticaDto estatisticas() {
         OffsetDateTime limite = OffsetDateTime.now().minusSeconds(60);
 
-        if (transacoes.isEmpty()) {
-            return new EstatisticaDto();
-        }
-
         final DoubleSummaryStatistics estatistica = transacoes.stream()
                 .filter(t -> t.getDataHora().isAfter(limite) || t.getDataHora().equals(limite))
                 .mapToDouble(valor -> valor.getValor().doubleValue())
                 .summaryStatistics();
+
+        if (estatistica.getCount() == 0 || transacoes.isEmpty()) {
+            return new EstatisticaDto(0, 0.0, 0.0, 0.0, 0.0);
+        }
 
         return new EstatisticaDto(
                 (int) estatistica.getCount(),
