@@ -19,8 +19,6 @@ class TransacaoServiceTest {
         service = new TransacaoService();
     }
 
-    /* Construtor padrão chamado na execução dos testes */
-
     private TransacaoDto transacao(String valor, long segundosAtras) {
         return new TransacaoDto(
                 new BigDecimal(valor),
@@ -79,8 +77,6 @@ class TransacaoServiceTest {
     void deveApagarTodasAsTransacoes() {
         service.efetuarTransacao(transacao("10.52", 5));
         service.efetuarTransacao(transacao("20", 5));
-        System.out.println(service.estatisticas());
-
         service.deletarTransacoes();
         service.efetuarTransacao(transacao("30.20", 5));
 
